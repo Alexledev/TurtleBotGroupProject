@@ -1,0 +1,30 @@
+(TB) => Turtlebot
+(PC) => Main PC
+
+0. Login
+
+Terminal 1 (PC): ssh pi12@172.20.10.5
+password: raspberry1234
+
+1. Teleop
+
+Terminal 1 (TB): ros2 launch turtlebot3_bringup robot.launch.py
+Terminal 2 (PC): python3 stamp_converter.py (converts /twist_stamped cmds to /twist)
+Terminal 3 (PC): ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r /cmd_vel:=/cmd_vel_stamped
+
+2. SLAM Mapping
+
+Terminal 1 (TB): ros2 launch turtlebot3_bringup robot.launch.py
+Terminal 2 (PC): python3 stamp_converter.py (converts /twist_stamped cmds to /twist)
+Terminal 3 (PC): ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r /cmd_vel:=/cmd_vel_stamped
+Terminal 4 (PC): ros2 launch turtlebot3_cartographer cartographer.launch.py
+
+> Save map (PC): ros2 run nav2_map_server map_saver_cli -f ~/test_map
+
+
+3. NAV2 Navigation
+
+Terminal 1 (TB): ros2 launch turtlebot3_bringup robot.launch.py
+Terminal 2 (PC): ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=test_map.yaml
+
+> Tuning Nav2 Settings (PC): sudo -H  gedit /opt/ros/jazzy/share/turtlebot3_navigation2/param/burger.yaml
